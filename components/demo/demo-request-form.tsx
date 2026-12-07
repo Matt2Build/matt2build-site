@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from 'react'
 import { TurnstileWidget, useFormShield } from '@/components/form-shield'
+import { captureEvent } from '@/lib/analytics'
 
 const fieldClass =
   'mt-2 w-full rounded-xl border border-[#1f3a32]/20 bg-white px-4 py-3 text-[#1f1a14] placeholder:text-[#8a8175]'
@@ -29,6 +30,7 @@ export function DemoRequestForm({ kind }: { kind: 'value' | 'contact' }) {
       })
       if (!response.ok) throw new Error('Submission failed')
       setStatus('sent')
+      captureEvent('demo_inquiry_submitted', { location: 'demo', kind })
     } catch {
       setStatus('error')
     }
